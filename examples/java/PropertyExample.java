@@ -14,7 +14,7 @@ public class PropertyExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093");
+        String query = "query=" + enc("https://www.ddproperty.com/en/property/park-origin-phrom-phong-park-24-bangkok-for-sale-500686143");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/ddproperty/property?" + query))

@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093");
+    "query=" + Uri.EscapeDataString("https://www.ddproperty.com/en/property/park-origin-phrom-phong-park-24-bangkok-for-sale-500686143");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/ddproperty/property?" + query);
 var body = await response.Content.ReadAsStringAsync();

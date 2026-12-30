@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="DDproperty Scraper API by Piloterr – scrape DDproperty data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ddproperty-scraper"><img src="images/banner.png" alt="DDproperty Scraper API by Piloterr – scrape DDproperty data as JSON" width="100%"></a>
 </p>
 
 # DDproperty Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ddproperty-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr DDproperty Scraper API** lets you extract public data from DDproperty as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **DDproperty Property API** — Read one DDproperty home, with price, place, size, date, and the agent name.
-- **DDproperty Search API** — List DDproperty homes for sale in Thailand, with price, place, size, and the listing date.
+- **DDproperty Property API** — DDproperty property API: one Thailand listing with price, address, type, rooms, area, photos and description from its URL.
+- **DDproperty Search API** — Search DDproperty, Thailand’s property portal, by keyword or search URL: price, location, rooms, area, posted date and seller.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [DDproperty Property API](#ddproperty-property-api) | `/v2/ddproperty/property` | 100 | Read one DDproperty home, with price, place, size, date, and the agent name. |
-| [DDproperty Search API](#ddproperty-search-api) | `/v2/ddproperty/search` | 100 | List DDproperty homes for sale in Thailand, with price, place, size, and the listing date. |
+| [DDproperty Property API](#ddproperty-property-api) | `/v2/ddproperty/property` | 100 | DDproperty property API |
+| [DDproperty Search API](#ddproperty-search-api) | `/v2/ddproperty/search` | 100 | Search DDproperty, Thailand’s property portal, by keyword or search URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ddproperty-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## DDproperty Property API
 
-Read one DDproperty home, with price, place, size, date, and the agent name.
+DDproperty property API: one Thailand listing with price, address, type, rooms, area, photos and description from its URL.
 
 `GET | POST https://api.piloterr.com/v2/ddproperty/property` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one DDproperty home, with price, place, size, date, and the agent name.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | DDproperty property URL. |
+| `query` | string | ✅ | The URL of one listing on www.ddproperty.com: its path contains /property/ and ends with the listing number. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/ddproperty/property",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093",
+        "query": "https://www.ddproperty.com/en/property/park-origin-phrom-phong-park-24-bangkok-for-sale-500686143",
     },
     timeout=120,
 )
@@ -83,25 +83,25 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 ```typescript
 type DdpropertyProperty = {
   id?: string;
-  url?: string;
-  area?: string;
   name?: string;
-  image?: string;
+  url?: string;
   price?: number;
-  images?: string[];
-  bedrooms?: number;
-  location?: string;
-  bathrooms?: number;
-  posted_at?: string;
-  description?: unknown;
-  seller_name?: string;
-  full_address?: string;
   price_display?: string;
+  location?: string;
+  full_address?: string;
   property_type?: string;
+  bedrooms?: number;
+  bathrooms?: number;
+  area?: string;
+  posted_at?: string;
+  description?: string;
+  image?: string;
+  images?: string[];
+  seller_name?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093",
+  "query": "https://www.ddproperty.com/en/property/park-origin-phrom-phong-park-24-bangkok-for-sale-500686143",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/ddproperty/property?${params}`, {
@@ -122,7 +122,7 @@ POST https://api.piloterr.com/v2/ddproperty/property
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093"}
+{"query": "https://www.ddproperty.com/en/property/park-origin-phrom-phong-park-24-bangkok-for-sale-500686143"}
 ```
 </details>
 
@@ -131,52 +131,33 @@ Content-Type: application/json
 Example response from the API reference, abridged — real values depend on the page you scrape.
 
 ```json
-{
-  "id": "500211093",
-  "url": "https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093",
-  "area": "399 sqm",
-  "name": "Blue Canyon Home 2, Phuket",
-  "image": "https://th1-cdn.pgimgs.com/listing/500211093/UPHO.134978182.V550.jpg",
-  "price": 11000000,
-  "images": [
-    "https://th1-cdn.pgimgs.com/listing/500211093/UPHO.134978182.V550.jpg"
-  ],
-  "bedrooms": 3,
-  "location": "Choeng Thale, Thalang, Phuket",
-  "bathrooms": 3,
-  "posted_at": "2026-12-14",
-  "description": null,
-  "seller_name": "example",
-  "full_address": "Layan, Choeng Thale, Thalang, Phuket",
-  "price_display": "฿11,000,000",
-  "property_type": "Condo"
-}
+500
 ```
 
 ### Response fields
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `area` | string |  |
-| `name` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `bedrooms` | integer |  |
-| `location` | string |  |
-| `bathrooms` | integer |  |
-| `posted_at` | string |  |
-| `description` | null |  |
-| `seller_name` | string |  |
-| `full_address` | string |  |
-| `price_display` | string |  |
-| `property_type` | string |  |
+| `id` | string | DDproperty listing number. |
+| `name` | string | Listing title. |
+| `url` | string | Listing URL. |
+| `price` | number | Asking price as a number, in baht. |
+| `price_display` | string | Price as shown on the page. |
+| `location` | string | Short address. |
+| `full_address` | string | Full address. |
+| `property_type` | string | Kind of property. |
+| `bedrooms` | number | Number of bedrooms. |
+| `bathrooms` | number | Number of bathrooms. |
+| `area` | string | Area as written on the page. |
+| `posted_at` | string | Posting date, YYYY-MM-DD. |
+| `description` | string | Listing text. |
+| `image` | string | Main photo URL. |
+| `images` | string[] | Photo URLs. |
+| `seller_name` | string | Agent or seller shown on the listing. |
 
 ## DDproperty Search API
 
-List DDproperty homes for sale in Thailand, with price, place, size, and the listing date.
+Search DDproperty, Thailand’s property portal, by keyword or search URL: price, location, rooms, area, posted date and seller.
 
 `GET | POST https://api.piloterr.com/v2/ddproperty/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -184,7 +165,7 @@ List DDproperty homes for sale in Thailand, with price, place, size, and the lis
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a DDproperty search URL. |
+| `query` | string | ✅ | A keyword searches homes for sale. A search URL is used as given, including the page number in the path. |
 
 ### Python example
 
@@ -214,7 +195,7 @@ type DdpropertySearch = {
   results?: {
     id?: string;
     url?: string;
-    area?: string;
+    area?: unknown;
     name?: string;
     image?: string;
     price?: number;
@@ -269,27 +250,42 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "500211093",
-      "url": "https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093",
-      "area": "399 sqm",
-      "name": "Blue Canyon Home 2, Phuket",
-      "image": "https://th1-cdn.pgimgs.com/listing/500211093/UPHO.134978182.V550.jpg",
-      "price": 11000000,
+      "id": "60248589",
+      "url": "https://www.ddproperty.com/en/property/project/kiara-reserve-residences-phuket-for-sale-60248589",
+      "area": null,
+      "name": "Kiara Reserve Residences, Phuket",
+      "image": "https://th1-cdn.pgimgs.com/project-listing-project/60248589/PLPHO.133673696.V550.jpg",
+      "price": 44500000,
       "bedrooms": 3,
       "location": "Choeng Thale, Thalang, Phuket",
       "bathrooms": 3,
-      "posted_at": "2026-12-14",
+      "posted_at": "2026-12-28",
       "seller_name": "example",
-      "price_display": "฿11,000,000",
+      "price_display": "Starting from ฿ 44,500,000",
+      "property_type": "Single Detached House"
+    },
+    {
+      "id": "500423273",
+      "url": "https://www.ddproperty.com/en/property/cassia-phuket-phuket-for-sale-500423273",
+      "area": "42 sqm",
+      "name": "Cassia Phuket, Phuket",
+      "image": "https://th1-cdn.pgimgs.com/listing/500423273/UPHO.137527316.V550.jpg",
+      "price": 5000000,
+      "bedrooms": 1,
+      "location": "Choeng Thale, Thalang, Phuket",
+      "bathrooms": 1,
+      "posted_at": "2026-12-28",
+      "seller_name": "example",
+      "price_display": "฿5,000,000",
       "property_type": "Condo"
     }
   ],
   "pagination": {
-    "next": "https://www.ddproperty.com/en/property-for-sale/2",
+    "next": "https://www.ddproperty.com/en/property-for-sale/2?freetext=phuket",
     "page": 1,
-    "per_page": 26,
-    "total_pages": 5959,
-    "total_results": 119161
+    "per_page": 24,
+    "total_pages": 276,
+    "total_results": 5512
   }
 }
 ```
@@ -298,10 +294,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, name, url, price, price_display, location, property_type, bedrooms, bathrooms, area, posted_at, image and seller_name. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
-| `results[].area` | string |  |
+| `results[].area` | null |  |
 | `results[].name` | string |  |
 | `results[].image` | string |  |
 | `results[].price` | integer |  |
@@ -312,7 +308,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].seller_name` | string |  |
 | `results[].price_display` | string |  |
 | `results[].property_type` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (listings returned), total_results, total_pages and next (URL of the next page, or null). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -346,7 +342,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — DDproperty plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — DDproperty plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=ddproperty-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -362,11 +358,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/ddproperty/property` **100**, `/v2/ddproperty/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/ddproperty/property` **100**, `/v2/ddproperty/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=ddproperty-scraper) for plans.
 
 ### What data does the DDproperty API return?
 
-Each endpoint returns structured JSON: **DDproperty Property** — `id`, `url`, `area`, `name`, `image`, `price`; **DDproperty Search** — `results[]`, `results[].id`, `results[].url`, `results[].area`, `results[].name`, `results[].image`.
+Each endpoint returns structured JSON: **DDproperty Property** — `id`, `name`, `url`, `price`, `price_display`, `location`; **DDproperty Search** — `results[]`, `results[].id`, `results[].url`, `results[].area`, `results[].name`, `results[].image`.
 
 ### Which languages are supported?
 
@@ -390,31 +386,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=ddproperty-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ddproperty-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ddproperty-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ddproperty-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>DDproperty is a trademark of its respective owner. This repository is not affiliated with or endorsed by DDproperty. Examples are released under the MIT license.</sub>

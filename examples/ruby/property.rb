@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/ddproperty/property")
-uri.query = URI.encode_www_form('query' => 'https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093')
+uri.query = URI.encode_www_form('query' => 'https://www.ddproperty.com/en/property/park-origin-phrom-phong-park-24-bangkok-for-sale-500686143')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

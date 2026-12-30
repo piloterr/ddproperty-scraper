@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node property.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093",
+  "query": "https://www.ddproperty.com/en/property/park-origin-phrom-phong-park-24-bangkok-for-sale-500686143",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/ddproperty/property?${params}`, {

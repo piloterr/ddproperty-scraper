@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php property.php
 
 $params = http_build_query([
-    'query' => 'https://www.ddproperty.com/en/property/blue-canyon-home-2-phuket-for-sale-500211093',
+    'query' => 'https://www.ddproperty.com/en/property/park-origin-phrom-phong-park-24-bangkok-for-sale-500686143',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/ddproperty/property?' . $params);
